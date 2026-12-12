@@ -1,2 +1,2 @@
 AI使用：あり
-検証方法：racecar、RaceCar、A man, a plan, a canal: Panama を入力して比較した。AI版は記号の除去と大文字小文字の統一を行っていないため、Panama の入力で出力が異なった。
+検証方法：level、RaceCar、Madam, I'm Adam、12321、helloを入力して確認した。AI版は大文字小文字の統一と記号・空白の除去を行わないため、Madam, I'm Adamで出力が異なった。

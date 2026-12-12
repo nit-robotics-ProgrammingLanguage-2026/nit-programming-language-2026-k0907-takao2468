@@ -40,7 +40,14 @@ int main(void)
 
     fgets(str, sizeof(str), stdin);
 
-    printf("%d", is_palindrome(str));
+    if (is_palindrome(str))
+    {
+        printf("OK");
+    }
+    else
+    {
+        printf("NG");
+    }
 
     return 0;
 }

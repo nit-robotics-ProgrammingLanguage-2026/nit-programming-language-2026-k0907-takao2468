@@ -2,29 +2,52 @@
 #include <string.h>
 #include <ctype.h>
 
-int is_palindrome(char str[]);
+int is_palindrome(char str[])
+{
+    int left = 0;
+    int right = strlen(str) - 1;
+
+    while (left < right)
+    {
+        while (left < right &&
+               !isalnum((unsigned char)str[left]))
+        {
+            left++;
+        }
+
+        while (left < right &&
+               !isalnum((unsigned char)str[right]))
+        {
+            right--;
+        }
+
+        if (tolower((unsigned char)str[left]) !=
+            tolower((unsigned char)str[right]))
+        {
+            return 0;
+        }
+
+        left++;
+        right--;
+    }
+
+    return 1;
+}
 
 int main(void)
 {
-    char str[100];
-    if (fgets(str, sizeof(str), stdin) != NULL)
-    {
-        // 改行文字を除去
-        str[strcspn(str, "\r\n")] = '\0';
-        if (is_palindrome(str))
-        {
-            printf("OK");
-        }
-        else
-        {
-            printf("NG");
-        }
-    }
-    return 0;
-}
+    char str[256];
 
-int is_palindrome(char str[])
-{
-    /* TODO: 大文字小文字同一視・英数字以外無視の回文判定 */
+    fgets(str, sizeof(str), stdin);
+
+    if (is_palindrome(str))
+    {
+        printf("OK");
+    }
+    else
+    {
+        printf("NG");
+    }
+
     return 0;
 }

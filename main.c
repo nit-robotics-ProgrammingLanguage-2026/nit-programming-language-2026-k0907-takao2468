@@ -5,7 +5,7 @@
 int is_palindrome(char str[])
 {
     int left = 0;
-    int right = (int)strlen(str) - 1;
+    int right = strlen(str) - 1;
 
     while (left < right)
     {
@@ -36,11 +36,9 @@ int is_palindrome(char str[])
 
 int main(void)
 {
-    char str[200];
+    char str[256];
 
     fgets(str, sizeof(str), stdin);
-
-    str[strcspn(str, "\n")] = '\0';
 
     printf("%d", is_palindrome(str));
 
